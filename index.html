@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* خلفية بنفس ملمس الصورة (بيج ناعم) */
+        body {
+            background-color: #E8DCC7; /* beige texture-like */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Georgia', serif; /* خط مشابه للصورة */
+        }
+
+        /* البطاقة */
+        .content-card {
+            background-color: #F3E8D9; /* beige lighter */
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: fadeInScale 1s forwards ease-out;
+            border: 2px solid #A3262A; /* اللون الأحمر الداكن */
+        }
+
+        /* النص العلوي */
+        .content-card h2 {
+            font-size: 4vw;
+            color: #7A1A1D; /* Red Wine */
+            margin-bottom: 10px;
+        }
+
+        /* العمر أو الرقم الرئيسي */
+        .content-card h1 {
+            font-size: 9vw;
+            font-weight: bold;
+            color: #8D0E12; /* Burgundy */
+            margin: 10px 0;
+        }
+
+        /* الاسم بخط مختلف */
+        .name-text {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 8vw;
+            color: #7A1A1D;
+        }
+
+        /* حركة الظهور */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* النجوم بلون جميل مناسب لستايل الصورة */
+        .star-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh);
+            }
+            100% {
+                transform: translateY(100vh);
+            }
+        }
+    @media (max-width: 600px) {
+    .content-card {
+        padding: 25px 30px;
+        border-radius: 15px;
+    }
+
+    .content-card h2 {
+        font-size: 8vw;
+    }
+
+    .content-card h1 {
+        font-size: 14vw;
+    }
+
+    .name-text {
+        font-size: 12vw;
+    }
+}
+</style>
+</head>
+<body>
+
+    <div class="star-container" id="star-container"></div>
+
+    <main class="content-card">
+        <h2>Happy</h2>
+        <h1>22nd</h1>
+        <h2>Birthday</h2>
+        <div class="name-text">Nasoob</div>
+    </main>
+
+    <script>
+        const starContainer = document.getElementById('star-container');
+
+        /* ألوان النجوم مشابهة لألوان الصورة (نبيذي - ذهبي - بيج) */
+        const colors = [
+            '#A3262A', // Red Wine
+            '#8D0E12', // Burgundy
+            '#D9C6A3', // Soft Gold Beige
+            '#F3E8D9'  // Light Cream
+        ];
+
+        const numberOfStars = 80;
+
+        function random(a, b) {
+            return Math.random() * (b - a) + a;
+        }
+
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = random(4, 10);
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            star.style.left = `${random(0, 100)}%`;
+            star.style.animationDuration = `${random(10, 25)}s`;
+            star.style.animationDelay = `-${random(0, 25)}s`;
+            starContainer.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>
